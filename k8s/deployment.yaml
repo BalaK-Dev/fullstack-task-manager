@@ -1,0 +1,27 @@
+# Example deployment: build and publish the image, then replace the image reference.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullstack-task-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullstack-task-manager
+  template:
+    metadata:
+      labels:
+        app: fullstack-task-manager
+    spec:
+      containers:
+        - name: app
+          image: fullstack-task-manager:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5173
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
